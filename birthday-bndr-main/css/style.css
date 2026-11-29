@@ -1,0 +1,370 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:linear-gradient(
+        135deg,
+        #f0f7ff,
+        #dcecff,
+        #c8dcff
+    );
+    min-height:100vh;
+    overflow-x:hidden;
+    overflow-y:auto;
+    color:#163860;
+}
+
+/* Password Lock Screen */
+
+#password-screen{
+    position:fixed;
+    inset:0;
+    z-index:100;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    background:linear-gradient(
+        135deg,
+        #eef6ff,
+        #d6e8ff,
+        #bfd8ff
+    );
+    transition:opacity 0.5s ease, visibility 0.5s ease;
+}
+
+#password-screen.hidden{
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+}
+
+.password-box{
+    background:rgba(255,255,255,0.68);
+    backdrop-filter:blur(18px);
+    border:1px solid rgba(255,255,255,0.85);
+    border-radius:30px;
+    padding:38px 30px;
+    max-width:380px;
+    width:100%;
+    text-align:center;
+    box-shadow:
+        0 14px 40px rgba(74,134,216,0.16),
+        0 0 28px rgba(167,208,255,0.45);
+    z-index:101;
+}
+
+.password-box p{
+    margin-bottom:18px;
+    color:#2b629c;
+}
+
+.password-box input{
+    width:100%;
+    padding:12px 16px;
+    margin-bottom:16px;
+    border-radius:14px;
+    border:1px solid rgba(91,164,245,0.35);
+    background:rgba(255,255,255,0.88);
+    color:#163860;
+    font-size:1.1rem;
+    text-align:center;
+    letter-spacing:4px;
+    outline:none;
+    transition:border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.password-box input:focus{
+    border-color:#5ba4f5;
+    box-shadow:0 0 16px rgba(123,158,247,0.35);
+}
+
+#errorMessage{
+    margin-top:12px;
+    margin-bottom:0;
+    min-height:20px;
+    font-size:0.95rem;
+    color:#b71c1c;
+}
+
+/* Pages & Smooth Transition */
+
+.page{
+    display:none;
+    min-height:100vh;
+    padding:30px;
+    text-align:center;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    position:relative;
+    z-index:2;
+}
+
+.page.active{
+    display:flex;
+    animation:pageFadeIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes pageFadeIn{
+    from{
+        opacity:0;
+        transform:translateY(16px) scale(0.985);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0) scale(1);
+    }
+}
+
+/* Titles */
+
+.top-title{
+    margin-bottom:25px;
+    font-size:1.4rem;
+    color:#2e6cb0;
+}
+
+h1{
+    margin-bottom:20px;
+    color:#163860;
+}
+
+h2{
+    margin-bottom:10px;
+    color:#3a77bd;
+}
+
+/* Glass Card */
+
+.glass-card{
+    background:rgba(255,255,255,0.58);
+    backdrop-filter:blur(18px);
+    border:1px solid rgba(255,255,255,0.8);
+    border-radius:32px;
+    padding:42px;
+    max-width:800px;
+    box-shadow:
+        0 14px 40px rgba(74,134,216,0.14),
+        0 0 32px rgba(173,212,255,0.42);
+    transition:transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.glass-card:hover{
+    transform:translateY(-3px);
+    box-shadow:
+        0 18px 46px rgba(74,134,216,0.2),
+        0 0 38px rgba(173,212,255,0.58);
+}
+
+/* Images & Soft Framing */
+
+.single-image{
+    width:100%;
+    max-width:440px;
+    aspect-ratio:4 / 5;
+    object-fit:cover;
+    object-position:center top;
+    border-radius:26px;
+    padding:8px;
+    background:rgba(255,255,255,0.78);
+    border:1px solid rgba(255,255,255,0.92);
+    margin:25px 0;
+    box-shadow:
+        0 12px 32px rgba(74,134,216,0.16),
+        0 0 24px rgba(173,212,255,0.45);
+    transition:transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.single-image:hover{
+    transform:scale(1.02);
+    box-shadow:
+        0 16px 38px rgba(74,134,216,0.22),
+        0 0 32px rgba(173,212,255,0.65);
+}
+
+.double-images{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+    justify-content:center;
+    margin:25px 0;
+}
+
+.double-images img{
+    width:300px;
+    aspect-ratio:4 / 5;
+    object-fit:cover;
+    object-position:center top;
+    border-radius:26px;
+    padding:8px;
+    background:rgba(255,255,255,0.78);
+    border:1px solid rgba(255,255,255,0.92);
+    box-shadow:
+        0 12px 32px rgba(74,134,216,0.16),
+        0 0 24px rgba(173,212,255,0.45);
+    transition:transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.double-images img:hover{
+    transform:scale(1.02);
+    box-shadow:
+        0 16px 38px rgba(74,134,216,0.22),
+        0 0 32px rgba(173,212,255,0.65);
+}
+
+/* Captions */
+
+.caption{
+    max-width:700px;
+    line-height:1.8;
+    font-size:1.1rem;
+    margin-bottom:25px;
+}
+
+/* Buttons */
+
+.nav-buttons{
+    display:flex;
+    gap:15px;
+}
+
+button{
+    background:linear-gradient(135deg, #5ba4f5, #7b9ef7);
+    color:white;
+    border:none;
+    padding:14px 26px;
+    border-radius:999px;
+    cursor:pointer;
+    font-size:1rem;
+    box-shadow:0 6px 20px rgba(91,164,245,0.35);
+    transition:0.3s ease;
+}
+
+button:hover{
+    transform:translateY(-2px);
+    box-shadow:0 10px 26px rgba(91,164,245,0.48);
+    background:linear-gradient(135deg, #4793eb, #6a8ef2);
+}
+
+/* Beauty Page */
+
+.beauty-title{
+    margin-bottom:30px;
+}
+
+.beauty-gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));
+    gap:18px;
+    max-width:1050px;
+    width:100%;
+    margin:20px auto;
+}
+
+.beauty-gallery img{
+    width:100%;
+    aspect-ratio:4 / 5;
+    object-fit:cover;
+    object-position:center top;
+    border-radius:24px;
+    background:rgba(255,255,255,0.88);
+    border:1px solid rgba(255,255,255,0.95);
+    padding:8px;
+    box-shadow:
+        0 8px 25px rgba(74,134,216,0.14),
+        0 0 20px rgba(173,212,255,0.4);
+    transition:transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.beauty-gallery img:hover{
+    transform:scale(1.03);
+    box-shadow:
+        0 12px 30px rgba(74,134,216,0.2),
+        0 0 28px rgba(173,212,255,0.62);
+}
+
+/* Final Message */
+
+.final-text{
+    white-space:pre-line;
+    line-height:2;
+    max-width:800px;
+}
+
+/* Floating Stitch Stickers & Interactive Tap */
+
+#stickers-container{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:1;
+    overflow:hidden;
+}
+
+.stitch-sticker{
+    position:fixed;
+    bottom:-120px;
+    pointer-events:auto;
+    cursor:pointer;
+    user-select:none;
+    object-fit:contain;
+    opacity:0.88;
+    filter:drop-shadow(0 6px 16px rgba(74,134,216,0.22));
+    animation:floatSticker linear forwards;
+}
+
+.stitch-sticker.tapped{
+    animation:floatSticker linear forwards, stickerPop 0.45s ease;
+    filter:
+        drop-shadow(0 8px 22px rgba(91,164,245,0.45))
+        drop-shadow(0 0 14px rgba(173,212,255,0.85));
+}
+
+@keyframes stickerPop{
+    0%{
+        scale:1;
+    }
+    45%{
+        scale:1.28;
+    }
+    100%{
+        scale:1;
+    }
+}
+
+@keyframes floatSticker{
+    from{
+        transform:translateY(0) rotate(-6deg);
+        opacity:0.92;
+    }
+    to{
+        transform:translateY(-125vh) rotate(8deg);
+        opacity:0;
+    }
+}
+
+/* Mobile */
+
+@media(max-width:768px){
+    h1{
+        font-size:2rem;
+    }
+
+    .glass-card{
+        padding:25px;
+    }
+
+    .double-images img{
+        width:100%;
+    }
+
+    .nav-buttons{
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+}

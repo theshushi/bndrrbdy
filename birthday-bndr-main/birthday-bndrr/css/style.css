@@ -1,0 +1,257 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:linear-gradient(
+        135deg,
+        #ffd6ec,
+        #f7d8ff,
+        #e4d4ff
+    );
+
+    min-height:100vh;
+    overflow-x:hidden;
+    overflow-y:auto;
+
+    color:#4b335f;
+}
+
+/* Pages */
+
+.page{
+    display:none;
+
+    min-height:100vh;
+
+    padding:30px;
+
+    text-align:center;
+
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+}
+
+.page.active{
+    display:flex;
+}
+
+/* Titles */
+
+.top-title{
+    margin-bottom:25px;
+    font-size:1.4rem;
+    color:#7c4d9f;
+}
+
+h1{
+    margin-bottom:20px;
+}
+
+h2{
+    margin-bottom:10px;
+    color:#7b5299;
+}
+
+/* Glass Card */
+
+.glass-card{
+
+    background:rgba(255,255,255,0.45);
+
+    backdrop-filter:blur(15px);
+
+    border:1px solid rgba(255,255,255,0.5);
+
+    border-radius:30px;
+
+    padding:40px;
+
+    max-width:800px;
+
+    box-shadow:0 10px 35px rgba(0,0,0,0.08);
+}
+
+/* Images */
+
+.single-image{
+    width:100%;
+    max-width:500px;
+
+    max-height:60vh;
+
+    object-fit:contain;
+
+    border-radius:25px;
+
+    margin:25px 0;
+
+    box-shadow:0 10px 30px rgba(0,0,0,0.12);
+}
+
+.double-images{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+    justify-content:center;
+
+    margin:25px 0;
+}
+
+.double-images img{
+
+    width:320px;
+
+    border-radius:25px;
+
+    box-shadow:0 10px 30px rgba(0,0,0,0.12);
+}
+
+/* Captions */
+
+.caption{
+    max-width:700px;
+
+    line-height:1.8;
+
+    font-size:1.1rem;
+
+    margin-bottom:25px;
+}
+
+/* Buttons */
+
+.nav-buttons{
+    display:flex;
+    gap:15px;
+}
+
+button{
+
+    background:#ff7eb6;
+
+    color:white;
+
+    border:none;
+
+    padding:14px 24px;
+
+    border-radius:999px;
+
+    cursor:pointer;
+
+    font-size:1rem;
+
+    transition:0.3s;
+}
+
+button:hover{
+
+    transform:translateY(-2px);
+
+    background:#ff5ea4;
+}
+
+/* Beauty Page */
+
+.beauty-title{
+    margin-bottom:30px;
+}
+
+.beauty-gallery{
+
+    columns:3 220px;
+
+    column-gap:18px;
+
+    max-width:1100px;
+
+    margin:20px auto;
+}
+
+.beauty-gallery img{
+
+    width:100%;
+
+    margin-bottom:18px;
+
+    border-radius:24px;
+
+    background:white;
+
+    padding:8px;
+
+    box-shadow:0 8px 25px rgba(0,0,0,0.1);
+
+    transition:0.3s;
+}
+
+.beauty-gallery img:hover{
+
+    transform:scale(1.03);
+}
+
+/* Final Message */
+
+.final-text{
+
+    white-space:pre-line;
+
+    line-height:2;
+
+    max-width:800px;
+}
+
+/* Floating Hearts */
+
+.heart{
+
+    position:fixed;
+
+    bottom:-50px;
+
+    color:rgba(255,255,255,0.8);
+
+    pointer-events:none;
+
+    animation:floatUp linear forwards;
+}
+
+@keyframes floatUp{
+
+    from{
+        transform:translateY(0);
+        opacity:1;
+    }
+
+    to{
+        transform:translateY(-120vh);
+        opacity:0;
+    }
+}
+
+/* Mobile */
+
+@media(max-width:768px){
+
+    h1{
+        font-size:2rem;
+    }
+
+    .glass-card{
+        padding:25px;
+    }
+
+    .double-images img{
+        width:100%;
+    }
+
+    .nav-buttons{
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+}

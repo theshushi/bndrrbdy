@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday 💙</title>
+
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .surprise-stage {
+      width: 100%;
+      max-width: 860px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+    /* Clean frameless images with soft blue glow */
+    .tom-hero {
+      width: 185px;
+      max-width: 68%;
+      border: none;
+      background: transparent;
+      padding: 0;
+      box-shadow: none;
+      filter: drop-shadow(0 12px 24px rgba(74, 134, 216, 0.25)) drop-shadow(0 0 18px rgba(173, 212, 255, 0.65));
+      transition: transform 0.3s ease, filter 0.3s ease;
+    }
+
+    .tom-hero:hover {
+      transform: scale(1.03);
+      filter: drop-shadow(0 14px 28px rgba(74, 134, 216, 0.32)) drop-shadow(0 0 24px rgba(173, 212, 255, 0.85));
+    }
+
+    /* 4 Sparkle Balloons */
+    .balloons-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 18px;
+      margin: 14px 0;
+    }
+
+    .balloon-item {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.25s ease, opacity 0.35s ease;
+    }
+
+    .balloon-item:hover {
+      transform: translateY(-6px) scale(1.04);
+    }
+
+    .balloon-orb {
+      width: 92px;
+      height: 112px;
+      border-radius: 50% 50% 46% 46%;
+      background: radial-gradient(circle at 30% 28%, rgba(255, 255, 255, 0.92), rgba(130, 192, 255, 0.85) 55%, rgba(110, 146, 245, 0.92));
+      box-shadow: 0 10px 24px rgba(74, 134, 216, 0.25), 0 0 22px rgba(173, 212, 255, 0.75);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      position: relative;
+    }
+
+    .balloon-orb::after {
+      content: "";
+      position: absolute;
+      bottom: -8px;
+      width: 12px;
+      height: 9px;
+      background: rgba(110, 146, 245, 0.92);
+      clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+    }
+
+    .balloon-sparkle {
+      font-size: 0.95rem;
+      margin-top: 8px;
+      opacity: 0.95;
+    }
+
+    .balloon-word {
+      margin-top: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+      color: #163860;
+      font-weight: 700;
+      font-size: 1rem;
+      box-shadow: 0 6px 16px rgba(74, 134, 216, 0.16);
+      opacity: 0;
+      transform: translateY(6px) scale(0.9);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .balloon-item.popped .balloon-orb {
+      opacity: 0.22;
+      transform: scale(0.82);
+    }
+
+    .balloon-item.popped .balloon-word {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .line-reveal {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #163860;
+      letter-spacing: 1px;
+      min-height: 2.2rem;
+      margin-top: 6px;
+    }
+
+    /* cake & Candle (Frameless) */
+    .wish-prompt {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #2e6cb0;
+      margin-bottom: 6px;
+    }
+
+    .cake-interactive {
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .candle-flame {
+      font-size: 1.85rem;
+      animation: flameFlicker 0.6s infinite alternate ease-in-out;
+      margin-bottom: -6px;
+      z-index: 2;
+      filter: drop-shadow(0 0 10px rgba(255, 190, 80, 0.9));
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .cake-interactive.blown .candle-flame {
+      opacity: 0;
+      transform: scale(0.2) translateY(-10px);
+    }
+
+    @keyframes flameFlicker {
+      from { transform: scale(0.95) rotate(-4deg); }
+      to { transform: scale(1.12) rotate(4deg); }
+    }
+
+    .cake-img {
+      width: 235px;
+      max-width: 75vw;
+      border: none;
+      background: transparent;
+      padding: 0;
+      box-shadow: none;
+      filter: drop-shadow(0 12px 24px rgba(74, 134, 216, 0.25)) drop-shadow(0 0 20px rgba(173, 212, 255, 0.65));
+      transition: transform 0.3s ease;
+    }
+
+    .cake-interactive:hover .cake-img {
+      transform: scale(1.03);
+    }
+
+    /* Bouquet + 5 Real Speech/Thought Bubbles */
+    .bouquet-ring {
+      position: relative;
+      width: 100%;
+      max-width: 780px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      margin: 10px 0 18px;
+    }
+
+    .bubbles-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+      width: 100%;
+    }
+
+    .msg-bubble {
+      position: relative;
+      background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.95), rgba(224, 240, 255, 0.85));
+      backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(255, 255, 255, 0.95);
+      color: #163860;
+      padding: 13px 18px;
+      border-radius: 26px 26px 26px 8px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      max-width: 230px;
+      box-shadow: 0 10px 24px rgba(74, 134, 216, 0.18), 0 0 18px rgba(173, 212, 255, 0.55);
+      transition: transform 0.25s ease;
+    }
+
+    .msg-bubble:hover {
+      transform: translateY(-3px) scale(1.02);
+    }
+
+    .msg-bubble::after {
+      content: "";
+      position: absolute;
+      bottom: -8px;
+      left: 22px;
+      width: 14px;
+      height: 14px;
+      background: rgba(224, 240, 255, 0.9);
+      border-right: 1.5px solid rgba(255, 255, 255, 0.95);
+      border-bottom: 1.5px solid rgba(255, 255, 255, 0.95);
+      transform: rotate(45deg);
+      border-radius: 2px;
+    }
+
+    .bouquet-img {
+      width: 245px;
+      max-width: 72vw;
+      border: none;
+      background: transparent;
+      padding: 0;
+      box-shadow: none;
+      filter: drop-shadow(0 14px 28px rgba(74, 134, 216, 0.26)) drop-shadow(0 0 22px rgba(173, 212, 255, 0.7));
+      transition: transform 0.3s ease;
+    }
+
+    .bouquet-img:hover {
+      transform: scale(1.03);
+    }
+
+    /* Envelope (Frameless) & Auto-Typing Letter */
+    .envelope-btn {
+      background: transparent;
+      box-shadow: none;
+      padding: 8px;
+    }
+
+    .envelope-btn:hover {
+      background: transparent;
+      box-shadow: none;
+      transform: scale(1.04);
+    }
+
+    .envelope-img {
+      width: 235px;
+      max-width: 72vw;
+      border: none;
+      background: transparent;
+      padding: 0;
+      box-shadow: none;
+      filter: drop-shadow(0 12px 26px rgba(74, 134, 216, 0.25)) drop-shadow(0 0 20px rgba(173, 212, 255, 0.65));
+    }
+
+    .letter-box {
+      position: relative;
+      width: 100%;
+      max-width: 680px;
+      min-height: 220px;
+      background: rgba(255, 255, 255, 0.76);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      border-radius: 28px;
+      padding: 28px 28px 82px;
+      text-align: left;
+      box-shadow: 0 14px 36px rgba(74, 134, 216, 0.18), 0 0 28px rgba(173, 212, 255, 0.5);
+      cursor: pointer;
+    }
+
+    .typed-letter-text {
+      white-space: pre-line;
+      line-height: 1.85;
+      font-size: 1.05rem;
+      color: #163860;
+      padding-right: 12px;
+    }
+
+    /* Corner Talking Tom (Frameless) */
+    .letter-tom-corner {
+      position: absolute;
+      right: 14px;
+      bottom: 10px;
+      width: 84px;
+      height: auto;
+      border: none;
+      background: transparent;
+      padding: 0;
+      box-shadow: none;
+      filter: drop-shadow(0 8px 18px rgba(74, 134, 216, 0.26)) drop-shadow(0 0 14px rgba(173, 212, 255, 0.65));
+    }
+
+    /* Final Gift (Frameless) */
+    .gift-trigger {
+      background: transparent;
+      box-shadow: none;
+      padding: 8px;
+    }
+
+    .gift-trigger:hover {
+      background: transparent;
+      box-shadow: none;
+      transform: scale(1.04);
+    }
+
+    .gift-gif {
+      width: 225px;
+      max-width: 70vw;
+      border: none;
+      background: transparent;
+      padding: 0;
+      box-shadow: none;
+      filter: drop-shadow(0 12px 26px rgba(74, 134, 216, 0.25)) drop-shadow(0 0 20px rgba(173, 212, 255, 0.65));
+    }
+
+    .gift-popup {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      margin-top: 12px;
+      animation: pageFadeIn 0.4s ease forwards;
+    }
+
+    .gift-popup.open {
+      display: flex;
+    }
+
+    .gift-reveal-gif {
+      width: 155px;
+      border: none;
+      background: transparent;
+      padding: 0;
+      box-shadow: none;
+      filter: drop-shadow(0 10px 22px rgba(74, 134, 216, 0.25)) drop-shadow(0 0 18px rgba(173, 212, 255, 0.65));
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Password Lock Screen (Unchanged) -->
+  <div id="password-screen">
+    <div class="password-box">
+      <h1>Birthday Access 💝</h1>
+      <p>Enter the secret code 👀</p>
+      <input
+        type="password"
+        id="passwordInput"
+        maxlength="12"
+        placeholder="****"
+      >
+      <button type="button" onclick="checkPassword()">Enter</button>
+      <p id="errorMessage"></p>
+    </div>
+  </div>
+
+  <!-- Floating Stitch Stickers & Emojis -->
+  <div id="stickers-container"></div>
+
+  <!-- Music (Unchanged so you can add yours) -->
+  <audio id="bgMusic" loop>
+    <source src="music/music.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- SLIDE 1: Happy Birthday + Talking Tom + Button -->
+  <section class="page active" id="slide-1">
+    <div class="glass-card surprise-stage">
+      <h1>Happy Birthday my Bndrr!💙✨</h1>
+      <img src="images/talking-tom.png" alt="Talking Tom" class="tom-hero">
+      <button type="button" class="start-music" id="openBalloonsBtn">
+        Tap For Your Surprise ✨
+      </button>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: 4 Sparkle Balloons -> Pop Words -> Line -> Cake & Candle -->
+  <section class="page" id="slide-2">
+    <div class="glass-card surprise-stage">
+      <div id="balloonsStage">
+        <h2>Tap each balloon one by one ✨</h2>
+        <div class="balloons-wrap" id="balloonsWrap">
+          <div class="balloon-item" data-word="You">
+            <div class="balloon-orb">🎈</div>
+            <span class="balloon-sparkle">✨</span>
+            <span class="balloon-word">You</span>
+          </div>
+          <div class="balloon-item" data-word="Are">
+            <div class="balloon-orb">🎈</div>
+            <span class="balloon-sparkle">✨</span>
+            <span class="balloon-word">Are</span>
+          </div>
+          <div class="balloon-item" data-word="So">
+            <div class="balloon-orb">🎈</div>
+            <span class="balloon-sparkle">✨</span>
+            <span class="balloon-word">So</span>
+          </div>
+          <div class="balloon-item" data-word="Special💗">
+            <div class="balloon-orb">🎈</div>
+            <span class="balloon-sparkle">✨</span>
+            <span class="balloon-word">Special💗</span>
+          </div>
+        </div>
+        <p class="line-reveal" id="balloonLine"></p>
+      </div>
+
+        <div id="cakeStage" style="display: none;">
+        <p class="wish-prompt">🕯️ make a wish ✨</p>
+        <div class="cake-interactive" id="cakeTrigger" title="Click to blow out the candle">
+          <img src="images/cake-lit.png" alt="Birthday Cake with Candle" class="cake-img" id="cakeImage">
+        </div>
+        <p class="caption" id="cakeStatus">Tap the candle to blow it out!</p>
+        <div class="nav-buttons" id="afterCakeNav" style="display: none;">
+          <button type="button" class="prev-btn">Previous</button>
+          <button type="button" class="next-btn">Next</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: Bouquet in Middle + 5 Bubbled Messages -->
+  <section class="page" id="slide-3">
+    <div class="glass-card surprise-stage">
+      <h1>your bouquest</h1>
+
+      <div class="bouquet-ring">
+        <div class="bubbles-row">
+          <div class="msg-bubble">Default bubble message 1 💙</div>
+          <div class="msg-bubble">Default bubble message 2 ✨</div>
+          <div class="msg-bubble">Default bubble message 3 🤍</div>
+        </div>
+
+        <img src="images/bouquet.png" alt="Bouquet" class="bouquet-img">
+
+        <div class="bubbles-row">
+          <div class="msg-bubble">Default bubble message 4 💗</div>
+          <div class="msg-bubble">Default bubble message 5 🩵</div>
+        </div>
+      </div>
+
+      <div class="nav-buttons">
+        <button type="button" class="prev-btn">Previous</button>
+        <button type="button" class="next-btn">Next</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: A Message From My Heart + LOVE Envelope -> Auto-Typing Letter + Corner Tom -->
+  <section class="page" id="slide-4">
+    <div class="glass-card surprise-stage">
+      <h1>A Message From My Heart 🫣💞</h1>
+
+      <div id="envelopeStage">
+        <p class="caption">Tap the LOVE envelope to open your letter 💌</p>
+        <button type="button" class="envelope-btn" id="openEnvelopeBtn">
+          <img src="images/love-envelope.png" alt="LOVE Envelope" class="envelope-img">
+        </button>
+      </div>
+
+      <div class="letter-box" id="letterBox" style="display: none;" title="Click anywhere on the letter to continue after reading">
+        <p class="typed-letter-text" id="typedLetterText"></p>
+        <img src="images/talking-tom.png" alt="Talking Tom" class="letter-tom-corner">
+      </div>
+      <p class="caption" id="letterHint" style="display: none;">
+        Click the letter to go to the next slide ✨
+      </p>
+
+      <div class="nav-buttons">
+        <button type="button" class="prev-btn">Previous</button>
+        <button type="button" class="next-btn" id="letterNextBtn" style="display: none;">Next</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: One Last Thing + Click on Gift -> Little GIF + Short Message Below -->
+  <section class="page" id="slide-5">
+    <div class="glass-card surprise-stage">
+      <h1>One last thing — click on the gift 💗🎁</h1>
+
+      <button type="button" class="gift-trigger" id="giftTriggerBtn">
+        <img src="images/gift.gif" alt="Gift" class="gift-gif">
+      </button>
+
+      <div class="gift-popup" id="giftPopup">
+        <img src="images/gift-reveal.gif" alt="Little Gift Gif" class="gift-reveal-gif">
+        <p class="caption" id="giftPopupMessage" style="margin-bottom: 0;">
+          A cute short message right here just for you 💙✨
+        </p>
+      </div>
+
+      <div class="nav-buttons" style="margin-top: 10px;">
+        <button type="button" class="prev-btn">Previous</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
