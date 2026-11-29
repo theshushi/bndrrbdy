@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday Bndrr 💗</title>
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="password-screen">
+
+    <div class="password-box">
+
+        <h1>🌷 Birthday Access 🌷</h1>
+
+        <p>Enter the secret code</p>
+
+        <input
+            type="password"
+            id="passwordInput"
+            maxlength="4"
+            placeholder="****"
+        >
+
+        <button onclick="checkPassword()">
+            Enter
+        </button>
+
+        <p id="errorMessage"></p>
+
+    </div>
+
+</div>
+
+  <!-- Floating Hearts -->
+  <div id="hearts-container"></div>
+
+  <!-- Music -->
+  <audio id="bgMusic" loop>
+    <source src="music/music.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- PAGE 1 -->
+
+  <section class="page active">
+
+    <h3 class="top-title">Today Is All About You ❤️</h3>
+
+    <div class="glass-card">
+
+      <h1>🌷 Happy Birthday Bndrr 💗</h1>
+
+      <p>
+        Before the day ends,
+        I wanted to show you something.
+        A small collection of thoughts that instantly remind me of you.
+      </p>
+
+      <button class="next-btn start-music">
+        How I Think Of You When Someone Says...
+      </button>
+
+    </div>
+
+  </section>
+
+  <!-- PAGE 2 -->
+
+  <section class="page">
+
+    <h2>When Someone Says...</h2>
+    <h1>"Doing Important Work" 💼</h1>
+
+    <img src="images/important-work.jpg" class="single-image">
+
+    <p class="caption">
+      🤣🤣🤣
+
+    <div class="nav-buttons">
+      <button class="prev-btn">Previous</button>
+      <button class="next-btn">Next</button>
+    </div>
+
+  </section>
+
+  <!-- PAGE 3 -->
+
+  <section class="page">
+
+    <h2>When Someone Says...</h2>
+    <h1>"Badmoshi" 😎</h1>
+
+    <img src="images/badmoshi.jpg" class="single-image">
+
+    <p class="caption">
+      I don't imagine gangsters.
+      but jaat h itna to banta h 
+    </p>
+
+    <div class="nav-buttons">
+      <button class="prev-btn">Previous</button>
+      <button class="next-btn">Next</button>
+    </div>
+
+  </section>
+
+  <!-- PAGE 4 -->
+
+  <section class="page">
+
+    <h2>When Someone Says...</h2>
+    <h1>"Angry" 😤</h1>
+
+    <div class="double-images">
+      <img src="images/angry1.jpg">
+      <img src="images/angry2.jpg">
+    </div>
+
+    <p class="caption">
+      This is the face that tells me I should stop talking more but
+      unfortunatley rukaa nhi jataa 🥲
+    </p>
+
+    <div class="nav-buttons">
+      <button class="prev-btn">Previous</button>
+      <button class="next-btn">Next</button>
+    </div>
+
+  </section>
+
+  <!-- PAGE 5 -->
+
+  <section class="page">
+
+    <h2>When Someone Says...</h2>
+    <h1>"Makeup" 🤣🙏</h1>
+
+    <img src="images/makeup1.jpg" class="single-image">
+
+    <p class="caption">
+      Some people use makeup.
+      You somehow turn it into an entire event.
+    </p>
+
+    <div class="nav-buttons">
+      <button class="prev-btn">Previous</button>
+      <button class="next-btn">Next</button>
+    </div>
+
+  </section>
+
+  <!-- PAGE 6 -->
+
+  <section class="page">
+
+    <h2>When Someone Says...</h2>
+    <h1>"Using Brain" 🧠</h1>
+
+    <img src="images/brain.jpg" class="single-image">
+
+    <p class="caption">
+      this is somehow the first image that appears in my head. 
+      Don't ask why 😭🙏
+    </p>
+
+    <div class="nav-buttons">
+      <button class="prev-btn">Previous</button>
+      <button class="next-btn">Next</button>
+    </div>
+
+  </section>
+
+  <!-- PAGE 7 -->
+
+  <section class="page">
+
+    <h2>When Someone Says...</h2>
+    <h1>"Requesting Something" 🥲</h1>
+
+    <img src="images/requesting.jpg" class="single-image">
+
+    <p class="caption">
+      This face should honestly be illegal.
+      kai baar is technique ka misue krti h tu 😭🙏
+    </p>
+
+    <div class="nav-buttons">
+      <button class="prev-btn">Previous</button>
+      <button class="next-btn">Next</button>
+    </div>
+
+  </section>
+
+  <!-- PAGE 8 -->
+
+  <section class="page">
+
+    <h2>When Someone Says...</h2>
+    <h1>"Creativity" 🎨</h1>
+
+    <div class="double-images">
+      <img src="images/creativity1.jpg">
+      <img src="images/creativity2.jpg">
+    </div>
+
+    <p class="caption">
+      MASTERPEICE 
+    </p>
+
+    <div class="nav-buttons">
+      <button class="prev-btn">Previous</button>
+      <button class="next-btn">Next</button>
+    </div>
+
+  </section>
+
+  <!-- PAGE 9 -->
+
+  <section class="page">
+
+    <h2>When Someone Says...</h2>
+    <h1>"Mehndi" 😼</h1>
+
+    <img src="images/mehndi.jpg" class="single-image">
+
+    <p class="caption">
+      Ofcc koi nhi h takkar me 
+    </p>
+
+    <div class="nav-buttons">
+      <button class="prev-btn">Previous</button>
+      <button class="next-btn">Next</button>
+    </div>
+
+  </section>
+
+  <!-- PAGE 10 BEAUTY -->
+
+  <section class="page">
+
+    <h1 class="beauty-title">
+      When Someone Says Beautiful ✨
+    </h1>
+
+    <div class="beauty-gallery">
+
+      <img src="images/beauty1.jpg">
+      <img src="images/beauty2.jpg">
+      <img src="images/beauty3.jpg">
+      <img src="images/beauty4.jpg">
+      <img src="images/beauty5.jpg">
+      <img src="images/beauty6.jpg">
+      <img src="images/beauty7.jpg">
+
+    </div>
+
+    <p class="caption">
+      And somehow even seven photos don't feel enough 😌
+    </p>
+
+    <div class="nav-buttons">
+      <button class="prev-btn">Previous</button>
+      <button class="next-btn">Next</button>
+    </div>
+
+  </section>
+
+  <!-- PAGE 11 FINAL -->
+
+  <section class="page">
+
+    <div class="glass-card">
+
+      <h1>One Last Thing ❤️</h1>
+
+      <p class="final-text">
+
+        You're funny.
+        chaotic.
+        kabhi kabhi bhtt unpredictable 😭🙏
+        stubborn sometimes 
+        creative 
+        kind🤍
+        beautiful 🌷
+        AND in the last ofcc you are irreplaceable 😭🩷
+        ofc ye sab bhi kam h descirbe krne ke liyee tujhe 😌
+
+        Thank you har random conversation ko 10x lamba karne ke liye😂, 
+        har serious situation m hassi dhundhne ke liye, 
+        aur overall hone ke liye. 🌷✨
+
+        Aur haan, iss saal thodi kam tension liyo, thoda zyada smile kriyo, aur choti baato p overthinking krne ki adat ko dur bhagiyo😂😌
+
+        Happiesttt Birthday Dumpling 🌷❤️
+
+        i'll be there for you always 🫂 (ik jyada boldiya but bs kehna tha tujhe ye sab)
+        
+
+
+      </p>
+
+    </div>
+
+  </section>
+
+  <script src="js/script.js"></script>
+
+</body>
+</html>
