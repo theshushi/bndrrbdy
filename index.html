@@ -341,18 +341,21 @@
       filter: drop-shadow(0 10px 22px rgba(74, 134, 216, 0.25)) drop-shadow(0 0 18px rgba(173, 212, 255, 0.65));
     }
 
-  /* Remove any background overlay on the slides themselves */
+  /* Subtle airy background tint so the theme still shows lightly */
   .page,
-  section.page,
-  .surprise-stage {
-    background: transparent !important;
-    background-color: transparent !important;
+  section.page {
+    background: rgba(214, 234, 255, 0.22) !important;
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
     box-shadow: none !important;
   }
 
-  /* Float stickers clearly in front of the page background without blocking taps */
+  .surprise-stage {
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  /* Float stickers clearly without blocking taps on buttons/balloons/cake */
   #stickers-container {
     position: fixed;
     inset: 0;
@@ -365,22 +368,61 @@
     opacity: 0.95 !important;
   }
 
-  /* Keep cards ultra-light so stickers show right through them */
+  /* Light frost on cards & bubbles so the background & stickers peek through */
   .glass-card,
   .letter-box,
   .password-box {
-    background: rgba(255, 255, 255, 0.22) !important;
-    backdrop-filter: blur(4px) !important;
-    -webkit-backdrop-filter: blur(4px) !important;
-    border: 1px solid rgba(255, 255, 255, 0.55) !important;
+    background: rgba(255, 255, 255, 0.34) !important;
+    backdrop-filter: blur(5px) !important;
+    -webkit-backdrop-filter: blur(5px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.65) !important;
   }
 
-  /* Keep password lock screen above stickers so he can type easily */
+  .msg-bubble {
+    background: rgba(255, 255, 255, 0.45) !important;
+    backdrop-filter: blur(5px) !important;
+    -webkit-backdrop-filter: blur(5px) !important;
+    border: 1.5px solid rgba(255, 255, 255, 0.75) !important;
+  }
+
+  .msg-bubble::after {
+    background: rgba(255, 255, 255, 0.48) !important;
+  }
+
+  .balloon-word {
+    background: rgba(255, 255, 255, 0.48) !important;
+  }
+
+  .glass-card h1,
+  .glass-card h2,
+  .glass-card p,
+  .typed-letter-text,
+  .msg-bubble {
+    text-shadow: 0 1px 10px rgba(255, 255, 255, 0.85);
+  }
+
+  /* Keep password screen above stickers */
   #password-screen {
     z-index: 9999 !important;
   }
-</style>
 
+  @media (max-width: 600px) {
+    .glass-card {
+      width: 92%;
+      padding: 20px 16px;
+    }
+
+    .letter-box {
+      padding: 20px 18px 72px;
+    }
+
+    .msg-bubble {
+      max-width: 44%;
+      font-size: 0.88rem;
+      padding: 10px 13px;
+    }
+  }
+</style>
   </style>
 </head>
 <body>
@@ -388,7 +430,7 @@
   <!-- Password Lock Screen (Unchanged) -->
   <div id="password-screen">
     <div class="password-box">
-      <h1>Birthday Access 💝</h1>
+      <h1>Birthday Access 💗</h1>
       <p>Enter the secret code 👀</p>
       <input
         type="password"
@@ -471,7 +513,7 @@
 
       <div class="bouquet-ring">
         <div class="bubbles-row">
-          <div class="msg-bubble">Default bubble message 1 💙</div>
+          <div class="msg-bubble">Life is genuinely better with you in it karuu🥹🫶🏻 💙</div>
           <div class="msg-bubble">Default bubble message 2 ✨</div>
           <div class="msg-bubble">Default bubble message 3 🤍</div>
         </div>
@@ -494,7 +536,7 @@
   <!-- SLIDE 4: A Message From My Heart + LOVE Envelope -> Auto-Typing Letter + Corner Tom -->
   <section class="page" id="slide-4">
     <div class="glass-card surprise-stage">
-      <h1>A Message From My Heart 🫣💞</h1>
+      <h1>A Message From My Heart!</h1>
 
       <div id="envelopeStage">
         <p class="caption">Tap the LOVE envelope to open your letter 💌</p>
@@ -521,7 +563,7 @@
   <!-- SLIDE 5: One Last Thing + Click on Gift -> Little GIF + Short Message Below -->
   <section class="page" id="slide-5">
     <div class="glass-card surprise-stage">
-      <h1>One last thing — click on the gift 💗🎁</h1>
+      <h1>One last thing — click on the Stictch 💗🎁</h1>
 
       <button type="button" class="gift-trigger" id="giftTriggerBtn">
         <img src="images/gift.gif" alt="Gift" class="gift-gif">
@@ -530,7 +572,8 @@
       <div class="gift-popup" id="giftPopup">
         <img src="images/gift-reveal.gif" alt="Little Gift Gif" class="gift-reveal-gif">
         <p class="caption" id="giftPopupMessage" style="margin-bottom: 0;">
-          A cute short message right here just for you 💙✨
+          I hope you see yourself at least once through my eyes, 
+          because you'd know how special you are 💙✨
         </p>
       </div>
 
