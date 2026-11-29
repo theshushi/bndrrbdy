@@ -17,11 +17,11 @@ const STITCH_STICKERS = [
 ];
 const FLOATING_EMOJIS = ["💙", "💙", "✨", "💙", "💙"];
 
-const DEFAULT_HEART_LETTER = `Happy Birthday!
-
-This is your default heart message — edit this text whenever you want to write your own letter.
-
-Every moment with you feels extra bright, and I'm so glad I get to celebrate you today.`;
+const DEFAULT_HEART_LETTER = `Happiest birthday karuuu🌸!
+I wish apki har wish purii ho
+And i wishhhhh that m apke har birthday pe sth houu🤓
+I wish you smile like a pookie bndrr all the time😚💕
+`;
 
 let currentPage = 0;
 
@@ -229,7 +229,11 @@ function createStitchSticker(){
 
     enableTapPop(sticker);
 
-    const size = Math.random() * 45 + 55;
+    const isMobile = window.innerWidth <= 600;
+    const size = isMobile
+        ? (Math.random() * 14 + 24) // 24px to 38px on mobile
+        : (Math.random() * 22 + 28); // 28px to 50px on larger screens
+
     sticker.style.width = size + "px";
     sticker.style.height = "auto";
     sticker.style.left = Math.random() * 92 + "vw";
@@ -241,7 +245,6 @@ function createStitchSticker(){
         sticker.remove();
     }, 13500);
 }
-
 /* Floating Emojis */
 function createFloatingEmoji(){
     if(!FLOATING_EMOJIS.length) return;
